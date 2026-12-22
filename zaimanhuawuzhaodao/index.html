@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>漫画屋_在线漫画阅读平台_国漫日漫免费看</title>
+<meta name="description" content="漫画屋是在线漫画阅读平台，提供国漫、日漫、韩漫等正版漫画免费阅读，支持书架收藏、章节更新追踪与高清无广告漫画体验。">
+<meta name="keywords" content="漫画屋,在线漫画阅读平台,国漫,日漫,韩漫,漫画免费阅读">
+<link rel="canonical" href="https://www.manhuawu.example/">
+<style>
+:root{
+  --brand:#2f6bff;
+  --brand-dark:#1d4fcc;
+  --brand-light:#e8efff;
+  --accent:#ff7a45;
+  --ink:#1a2233;
+  --ink-soft:#4a5568;
+  --line:#dfe5f0;
+  --bg:#f6f8fc;
+  --card:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(26,34,51,.08);
+  --shadow-hover:0 14px 34px rgba(26,34,51,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.7;
+  font-size:1rem;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+ul{list-style:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{width:min(1200px,92vw);margin-inline:auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.85rem 0}
+.logo{display:flex;align-items:center;gap:.5rem;font-size:1.35rem;font-weight:800;letter-spacing:.04em;color:var(--brand)}
+.logo-mark{
+  width:2.2rem;height:2.2rem;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),#6f9bff);
+  color:#fff;display:grid;place-items:center;font-size:1.05rem;font-weight:800;
+  box-shadow:0 4px 12px rgba(47,107,255,.35);
+}
+.nav{display:flex;align-items:center;gap:1.6rem}
+.nav a{font-size:.95rem;color:var(--ink-soft);font-weight:500;position:relative;padding:.25rem 0;transition:color .2s}
+.nav a:hover,.nav a:focus-visible{color:var(--brand)}
+.nav a::after{
+  content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--brand);
+  transition:width .25s;
+}
+.nav a:hover::after{width:100%}
+.search-box{display:flex;align-items:center;gap:.4rem;background:var(--brand-light);border-radius:999px;padding:.35rem .8rem}
+.search-box input{
+  border:none;background:transparent;outline:none;font-size:.9rem;width:9rem;color:var(--ink);
+}
+.search-box input::placeholder{color:#8b97ac}
+.search-box button{color:var(--brand);font-weight:600;font-size:.88rem}
+.burger{display:none;width:2.6rem;height:2.6rem;border-radius:10px;border:1px solid var(--line);align-items:center;justify-content:center;flex-direction:column;gap:4px}
+.burger span{width:1.15rem;height:2px;background:var(--ink);border-radius:2px;transition:.25s}
+.burger.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#1a3a8f 0%,#2f6bff 55%,#6f9bff 100%);
+  color:#fff;padding:clamp(2.6rem,6vw,5rem) 0;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 82% 18%,rgba(255,255,255,.22),transparent 42%),
+             radial-gradient(circle at 10% 88%,rgba(255,122,69,.28),transparent 46%);
+  pointer-events:none;
+}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:2.5rem;align-items:center}
+.hero-badge{
+  display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);
+  border-radius:999px;padding:.28rem .9rem;font-size:.8rem;letter-spacing:.06em;margin-bottom:1rem;
+}
+.hero h1{font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.25;font-weight:800;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:#ffd7c2}
+.hero p{margin-top:1.1rem;font-size:1.02rem;color:rgba(255,255,255,.9);max-width:34rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.8rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  border-radius:999px;padding:.72rem 1.6rem;font-weight:700;font-size:.95rem;
+  transition:transform .2s,box-shadow .2s,background .2s;
+}
+.btn-primary{background:#fff;color:var(--brand-dark);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(0,0,0,.26)}
+.btn-ghost{border:1px solid rgba(255,255,255,.6);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.16);transform:translateY(-3px)}
+.hero-stats{display:flex;gap:1.8rem;margin-top:2.2rem;flex-wrap:wrap}
+.hero-stats strong{display:block;font-size:1.5rem;font-weight:800}
+.hero-stats span{font-size:.82rem;color:rgba(255,255,255,.8)}
+.hero-visual{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem}
+.cover-card{
+  border-radius:12px;overflow:hidden;background:rgba(255,255,255,.15);
+  border:1px solid rgba(255,255,255,.28);box-shadow:0 10px 26px rgba(0,0,0,.22);
+  transition:transform .3s;
+}
+.cover-card:nth-child(2){transform:translateY(1.2rem)}
+.cover-card:hover{transform:translateY(-6px) scale(1.03)}
+.cover-card img{aspect-ratio:3/4;object-fit:cover}
+.cover-card:nth-child(2):hover{transform:translateY(.4rem) scale(1.03)}
+
+/* section generic */
+section{padding:clamp(2.8rem,6vw,4.6rem) 0}
+.sec-head{margin-bottom:2rem;max-width:46rem}
+.sec-tag{font-size:.78rem;letter-spacing:.16em;color:var(--brand);font-weight:700;text-transform:uppercase}
+.sec-head h2{font-size:clamp(1.45rem,3vw,2.05rem);margin-top:.4rem;font-weight:800;line-height:1.35}
+.sec-head p{color:var(--ink-soft);margin-top:.7rem;font-size:.98rem}
+.alt-bg{background:#fff}
+.alt-bg-soft{background:linear-gradient(180deg,#fff,#eef3ff)}
+
+/* filter tabs */
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem}
+.filter-btn{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:.45rem 1.15rem;font-size:.88rem;color:var(--ink-soft);font-weight:600;
+  transition:.2s;
+}
+.filter-btn:hover{border-color:var(--brand);color:var(--brand)}
+.filter-btn.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(47,107,255,.3)}
+
+/* manga grid */
+.manga-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.4rem}
+.manga-card{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);box-shadow:var(--shadow);
+  transition:transform .28s,box-shadow .28s;display:flex;flex-direction:column;
+}
+.manga-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-hover)}
+.manga-thumb{position:relative;overflow:hidden;background:#e6ecf8}
+.manga-thumb img{aspect-ratio:3/4;object-fit:cover;width:100%;transition:transform .5s}
+.manga-card:hover .manga-thumb img{transform:scale(1.07)}
+.rank-badge{
+  position:absolute;top:.65rem;left:.65rem;background:var(--accent);color:#fff;
+  font-size:.72rem;font-weight:800;padding:.15rem .55rem;border-radius:8px;letter-spacing:.03em;
+}
+.tag-float{
+  position:absolute;bottom:.6rem;right:.6rem;background:rgba(26,34,51,.78);color:#fff;
+  font-size:.7rem;padding:.12rem .5rem;border-radius:6px;
+}
+.manga-body{padding:.9rem 1rem 1.1rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.manga-body h3{font-size:1rem;font-weight:700;line-height:1.4}
+.manga-meta{font-size:.78rem;color:#8593a8;display:flex;gap:.5rem;flex-wrap:wrap}
+.manga-desc{font-size:.82rem;color:var(--ink-soft);line-height:1.6;flex:1}
+.card-actions{display:flex;align-items:center;gap:.7rem;margin-top:.6rem}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;color:var(--ink-soft);
+  border:1px solid var(--line);border-radius:999px;padding:.28rem .7rem;transition:.2s;
+  background:#fff;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-light)}
+.icon-btn.liked{color:#e04a4a;border-color:#f5b9b9;background:#fff1f1}
+.icon-btn.saved{color:var(--brand);border-color:var(--brand);background:var(--brand-light)}
+.empty-tip{grid-column:1/-1;text-align:center;color:var(--ink-soft);padding:2rem 0;font-size:.95rem;display:none}
+
+/* feature cards */
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.3rem}
+.feature-card{
+  background:#fff;border-radius:var(--radius);padding:1.6rem;border:1px solid var(--line);
+  box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s;
+}
+.feature-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-hover)}
+.feature-icon{
+  width:3rem;height:3rem;border-radius:12px;background:var(--brand-light);color:var(--brand);
+  display:grid;place-items:center;font-size:1.35rem;font-weight:800;margin-bottom:1rem;
+}
+.feature-card h3{font-size:1.08rem;margin-bottom:.5rem}
+.feature-card p{font-size:.9rem;color:var(--ink-soft)}
+
+/* news list */
+.news-list{display:grid;gap:1.1rem}
+.news-item{
+  display:grid;grid-template-columns:auto 1fr;gap:1rem;background:#fff;border:1px solid var(--line);
+  border-radius:var(--radius);padding:1.1rem 1.3rem;transition:.25s;align-items:start;
+}
+.news-item:hover{border-color:var(--brand);box-shadow:var(--shadow);transform:translateX(4px)}
+.news-date{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--brand-light);color:var(--brand);border-radius:10px;padding:.4rem .7rem;min-width:4.2rem;
+}
+.news-date strong{font-size:1.1rem;line-height:1.2}
+.news-date span{font-size:.7rem;color:#6b7c99}
+.news-item h3{font-size:1.02rem;margin-bottom:.25rem}
+.news-item p{font-size:.87rem;color:var(--ink-soft)}
+
+/* ranking list */
+.rank-list{display:grid;gap:.8rem}
+.rank-row{
+  display:flex;align-items:center;gap:1rem;background:#fff;border:1px solid var(--line);
+  border-radius:12px;padding:.8rem 1rem;transition:.22s;
+}
+.rank-row:hover{border-color:var(--brand);background:#fbfcff;transform:translateX(5px)}
+.rank-no{
+  width:2.1rem;height:2.1rem;border-radius:9px;display:grid;place-items:center;font-weight:800;
+  background:var(--brand-light);color:var(--brand);font-size:.95rem;flex:0 0 auto;
+}
+.rank-row:nth-child(-n+3) .rank-no{background:var(--brand);color:#fff}
+.rank-row img{width:3.1rem;height:4.1rem;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#e6ecf8}
+.rank-info{flex:1;min-width:0}
+.rank-info h3{font-size:.98rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rank-info p{font-size:.8rem;color:var(--ink-soft)}
+.heat{font-size:.8rem;color:var(--accent);font-weight:700;white-space:nowrap}
+
+/* faq */
+.faq-list{display:grid;gap:.8rem;max-width:52rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .2s}
+.faq-item.open{border-color:var(--brand);box-shadow:var(--shadow)}
+.faq-q{
+  width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:1rem 1.2rem;font-weight:700;font-size:.98rem;background:transparent;
+}
+.faq-q::after{content:"＋";color:var(--brand);font-weight:700;font-size:1.1rem;transition:transform .25s}
+.faq-item.open .faq-q::after{content:"－"}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.2rem}
+.faq-a p{font-size:.9rem;color:var(--ink-soft);padding-bottom:1.05rem}
+.faq-item.open .faq-a{max-height:16rem}
+
+/* about strip */
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2.2rem;align-items:center}
+.about-text h2{font-size:clamp(1.4rem,2.8vw,1.95rem);font-weight:800;line-height:1.35}
+.about-text p{color:var(--ink-soft);margin-top:.9rem;font-size:.95rem}
+.about-text ul{margin-top:1.1rem;display:grid;gap:.55rem}
+.about-text li{display:flex;gap:.6rem;font-size:.92rem;color:var(--ink-soft)}
+.about-text li::before{content:"✓";color:var(--brand);font-weight:800}
+.about-visual{position:relative}
+.about-visual img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover}
+.about-quote{
+  position:absolute;left:1rem;bottom:1rem;background:rgba(255,255,255,.94);
+  border-radius:12px;padding:.7rem 1rem;font-size:.82rem;color:var(--ink);box-shadow:var(--shadow);
+  max-width:72%;
+}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,1.5rem);
+  background:rgba(26,34,51,.94);color:#fff;padding:.7rem 1.4rem;border-radius:999px;
+  font-size:.88rem;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:100;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* back to top */
+.to-top{
+  position:fixed;right:1.4rem;bottom:1.6rem;width:3rem;height:3rem;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-size:1.1rem;
+  box-shadow:0 8px 22px rgba(47,107,255,.4);opacity:0;pointer-events:none;transition:.28s;z-index:60;
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:translateY(-4px)}
+.to-top:hover{background:var(--brand-dark)}
+
+/* footer */
+.site-footer{background:#141c2e;color:#c3cddf;padding:3rem 0 1.6rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+.footer-brand .logo{color:#fff}
+.footer-brand p{font-size:.86rem;color:#8e9cb5;margin-top:.8rem;max-width:22rem}
+.footer-col h4{color:#fff;font-size:.95rem;margin-bottom:.9rem}
+.footer-col a{display:block;font-size:.86rem;color:#9aa8c0;padding:.25rem 0;transition:color .2s}
+.footer-col a:hover{color:#7ea6ff}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.1);margin-top:2.2rem;padding-top:1.2rem;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem;font-size:.8rem;color:#7d8ba4;
+}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-visual{max-width:25rem}
+  .about-grid{grid-template-columns:1fr;gap:1.6rem}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .burger{display:flex}
+  .nav{
+    position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;
+    align-items:stretch;gap:0;padding:.6rem 1.2rem 1rem;border-bottom:1px solid var(--line);
+    box-shadow:0 12px 24px rgba(26,34,51,.1);
+    max-height:0;overflow:hidden;opacity:0;transition:max-height .3s,opacity .25s,padding .25s;
+  }
+  .nav.open{max-height:26rem;opacity:1;padding-top:.8rem}
+  .nav a{padding:.75rem 0;border-bottom:1px dashed var(--line);width:100%}
+  .search-box{width:100%;margin-top:.6rem}
+  .search-box input{flex:1;width:100%}
+  .hero-stats{gap:1.2rem}
+  .manga-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem}
+  .rank-row{flex-wrap:wrap}
+  .news-item{grid-template-columns:1fr;gap:.7rem}
+  .news-date{flex-direction:row;gap:.4rem;min-width:0;justify-content:flex-start;width:fit-content}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column}
+}
+@media (max-width:480px){
+  .manga-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-visual{grid-template-columns:repeat(2,1fr)}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="漫画屋首页">
+      <span class="logo-mark" aria-hidden="true">漫</span>漫画屋
+    </a>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#hot">热门推荐</a>
+      <a href="#rank">人气榜</a>
+      <a href="#news">更新资讯</a>
+      <a href="#feature">阅读体验</a>
+      <a href="#faq">常见问题</a>
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="搜索漫画名或题材" aria-label="搜索漫画">
+        <button type="button" id="searchBtn">搜索</button>
+      </div>
+    </nav>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-badge">正版授权 · 高清无广告 · 每日更新</span>
+        <h1 id="heroTitle">在<em>漫画屋</em>，找到值得一读再读的每一部漫画</h1>
+        <p>漫画屋是一个专注在线漫画阅读的平台，聚合国漫、日漫、韩漫与独立创作者作品。无论你喜欢热血少年、都市悬疑，还是治愈日常与科幻冒险，都能在这里获得清晰顺畅的阅读体验，并随时同步你的书架与阅读进度。</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#hot">开始浏览漫画</a>
+          <a class="btn btn-ghost" href="#feature">了解阅读体验</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>12,800+</strong><span>在架漫画作品</span></div>
+          <div><strong>2,400万</strong><span>月度活跃读者</span></div>
+          <div><strong>每日</strong><span>章节更新追踪</span></div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="cover-card"><img src="https://picsum.photos/seed/manhuawu-cover-a/420/560" alt="漫画屋热门漫画封面示例一" loading="lazy" width="420" height="560"></div>
+        <div class="cover-card"><img src="https://picsum.photos/seed/manhuawu-cover-b/420/560" alt="漫画屋热门漫画封面示例二" loading="lazy" width="420" height="560"></div>
+        <div class="cover-card"><img src="https://picsum.photos/seed/manhuawu-cover-c/420/560" alt="漫画屋热门漫画封面示例三" loading="lazy" width="420" height="560"></div>
+        <div class="cover-card"><img src="https://picsum.photos/seed/manhuawu-cover-d/420/560" alt="漫画屋热门漫画封面示例四" loading="lazy" width="420" height="560"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="hot" class="alt-bg" aria-labelledby="hotTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Hot Picks</span>
+        <h2 id="hotTitle">漫画屋热门推荐：本周读者正在追的作品</h2>
+        <p>我们在漫画屋的编辑团队每日整理读者阅读热度、完读率与追更活跃度，挑选出题材各异、完成度高的优秀作品。点击分类标签即可快速筛选，把想看的漫画先收藏进书架。</p>
+      </div>
+      <div class="filters" role="group" aria-label="漫画分类筛选">
+        <button class="filter-btn active" data-filter="all" type="button">全部</button>
+        <button class="filter-btn" data-filter="热血" type="button">热血少年</button>
+        <button class="filter-btn" data-filter="悬疑" type="button">都市悬疑</button>
+        <button class="filter-btn" data-filter="治愈" type="button">治愈日常</button>
+        <button class="filter-btn" data-filter="科幻" type="button">科幻冒险</button>
+      </div>
+      <div class="manga-grid" id="mangaGrid">
+
+        <article class="manga-card" data-tags="热血">
+          <div class="manga-thumb">
+            <img src="https://picsum.photos/seed/manhuawu-01/400/533" alt="热血少年漫画《长街武馆》封面" loading="lazy" width="400" height="533">
+            <span class="rank-badge">热度 TOP1</span>
+            <span class="tag-float">热血</span>
+          </div>
+          <div class="manga-body">
+            <h3>长街武馆</h3>
+            <div class="manga-meta"><span>少年热血</span><span>更新至 128 话</span></div>
+            <p class="manga-desc">老城区武馆的关门弟子，在一次次对练中重新定义“强”的含义，动作分镜刻画细致。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" data-count="328">♡ 点赞 <b>328</b></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="manga-card" data-tags="悬疑">
+          <div class="manga-thumb">
+            <img src="https://picsum.photos/seed/manhuawu-02/400/533" alt="都市悬疑漫画《第十三层信箱》封面" loading="lazy" width="400" height="533">
+            <span class="rank-badge">热度 TOP2</span>
+            <span class="tag-float">悬疑</span>
+          </div>
+          <div class="manga-body">
+            <h3>第十三层信箱</h3>
+            <div class="manga-meta"><span>都市悬疑</span><span>更新至 76 话</span></div>
+            <p class="manga-desc">一封投错楼层的信，牵出一栋旧公寓里被遗忘的十年旧事，节奏克制却步步紧逼。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" data-count="245">♡ 点赞 <b>245</b></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="manga-card" data-tags="治愈">
+          <div class="manga-thumb">
+            <img src="https://picsum.photos/seed/manhuawu-03/400/533" alt="治愈日常漫画《深夜面馆》封面" loading="lazy" width="400" height="533">
+            <span class="rank-badge">编辑推荐</span>
+            <span class="tag-float">治愈</span>
+          </div>
+          <div class="manga-body">
+            <h3>深夜面馆</h3>
+            <div class="manga-meta"><span>治愈日常</span><span>更新至 54 话</span></div>
+            <p class="manga-desc">凌晨两点营业的小面馆，一碗面换一个故事，适合睡前翻几话慢慢读。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" data-count="186">♡ 点赞 <b>186</b></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="manga-card" data-tags="科幻">
+          <div class="manga-thumb">
+            <img src="https://picsum.photos/seed/manhuawu-04/400/533" alt="科幻冒险漫画《灯塔之外》封面" loading="lazy" width="400" height="533">
+            <span class="rank-badge">热度 TOP4</span>
+            <span class="tag-float">科幻</span>
+          </div>
+          <div class="manga-body">
+            <h3>灯塔之外</h3>
+            <div class="manga-meta"><span>科幻冒险</span><span>更新至 93 话</span></div>
+            <p class="manga-desc">海面尽头的灯塔每隔七年亮一次，一支科考队决定驶出已知航线的边界。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" data-count="271">♡ 点赞 <b>271</b></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="manga-card" data-tags="治愈">
+          <div class="manga-thumb">
+            <img src="https://picsum.photos/seed/manhuawu-05/400/533" alt="治愈日常漫画《山间书店》封面" loading="lazy" width="400" height="533">
+            <span class="rank-badge">新人佳作</span>
+            <span class="tag-float">治愈</span>
+          </div>
+          <div class="manga-body">
+            <h3>山间书店</h3>
+            <div class="manga-meta"><span>治愈日常</span><span>更新至 37 话</span></div>
+            <p class="manga-desc">一间开在半山腰的旧书店，靠窗的位置永远留给一位不说话的常客。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" data-count="142">♡ 点赞 <b>142</b></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="manga-card" data-tags="悬疑">
+          <div class="manga-thumb">
+            <img src="https://picsum.photos/seed/manhuawu-06/400/533" alt="都市悬疑漫画《零点校对》封面" loading="lazy" width="400" height="533">
+            <span class="rank-badge">热度 TOP6</span>
+            <span class="tag-float">悬疑</span>
+          </div>
+          <div class="manga-body">
+            <h3>零点校对</h3>
+            <div class="manga-meta"><span>都市悬疑</span><span>更新至 61 话</span></div>
+            <p class="manga-desc">报社夜班校对员发现，自己经手的稿件总会在次日真实发生。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" data-count="209">♡ 点赞 <b>209</b></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="manga-card" data-tags="热血">
+          <div class="manga-thumb">
+            <img src="https://picsum.photos/seed/manhuawu-07/400/533" alt="热血少年漫画《赛道尽头》封面" loading="lazy" width="400" height="533">
+            <span class="rank-badge">连载中</span>
+            <span class="tag-float">热血</span>
+          </div>
+          <div class="manga-body">
+            <h3>赛道尽头</h3>
+            <div class="manga-meta"><span>少年热血</span><span>更新至 88 话</span></div>
+            <p class="manga-desc">县城少年骑着一辆旧摩托，从环山公路一路闯进全国青年赛的围场。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" data-count="173">♡ 点赞 <b>173</b></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="manga-card" data-tags="科幻">
+          <div class="manga-thumb">
+            <img src="https://picsum.photos/seed/manhuawu-08/400/533" alt="科幻冒险漫画《灰度城市》封面" loading="lazy" width="400" height="533">
+            <span class="rank-badge">高分口碑</span>
+            <span class="tag-float">科幻</span>
+          </div>
+          <div class="manga-body">
+            <h3>灰度城市</h3>
+            <div class="manga-meta"><span>科幻冒险</span><span>更新至 70 话</span></div>
+            <p class="manga-desc">城市的色彩被系统统一管理，一个小女孩偷偷保存了最后一片蓝。</p>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" type="button" data-count="256">♡ 点赞 <b>256</b></button>
+              <button class="icon-btn save-btn" type="button">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <p class="empty-tip" id="emptyTip">没有找到相关漫画，试试其他分类或关键词。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="rank" aria-labelledby="rankTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Ranking</span>
+        <h2 id="rankTitle">漫画屋人气榜：读者真实追更数据</h2>
+        <p>人气榜综合了漫画屋当周的收藏量、章节追更率与完读表现，每周末更新一次。榜单中的作品大多同时提供免费阅读章节与稳定连载节奏，适合想找长线追更的读者参考。</p>
+      </div>
+      <div class="rank-list">
+        <div class="rank-row">
+          <span class="rank-no">1</span>
+          <img src="https://picsum.photos/seed/manhuawu-r1/120/160" alt="漫画屋人气榜第一名《长街武馆》缩略图" loading="lazy" width="120" height="160">
+          <div class="rank-info">
+            <h3>长街武馆</h3>
+            <p>少年热血 · 每周三、周六更新 · 128 话</p>
+          </div>
+          <span class="heat">▲ 9.6 分</span>
+        </div>
+        <div class="rank-row">
+          <span class="rank-no">2</span>
+          <img src="https://picsum.photos/seed/manhuawu-r2/120/160" alt="漫画屋人气榜第二名《第十三层信箱》缩略图" loading="lazy" width="120" height="160">
+          <div class="rank-info">
+            <h3>第十三层信箱</h3>
+            <p>都市悬疑 · 每周五更新 · 76 话</p>
+          </div>
+          <span class="heat">▲ 9.4 分</span>
+        </div>
+        <div class="rank-row">
+          <span class="rank-no">3</span>
+          <img src="https://picsum.photos/seed/manhuawu-r3/120/160" alt="漫画屋人气榜第三名《灯塔之外》缩略图" loading="lazy" width="120" height="160">
+          <div class="rank-info">
+            <h3>灯塔之外</h3>
+            <p>科幻冒险 · 每周四更新 · 93 话</p>
+          </div>
+          <span class="heat">▲ 9.3 分</span>
+        </div>
+        <div class="rank-row">
+          <span class="rank-no">4</span>
+          <img src="https://picsum.photos/seed/manhuawu-r4/120/160" alt="漫画屋人气榜第四名《零点校对》缩略图" loading="lazy" width="120" height="160">
+          <div class="rank-info">
+            <h3>零点校对</h3>
+            <p>都市悬疑 · 每周日更新 · 61 话</p>
+          </div>
+          <span class="heat">▲ 9.1 分</span>
+        </div>
+        <div class="rank-row">
+          <span class="rank-no">5</span>
+          <img src="https://picsum.photos/seed/manhuawu-r5/120/160" alt="漫画屋人气榜第五名《深夜面馆》缩略图" loading="lazy" width="120" height="160">
+          <div class="rank-info">
+            <h3>深夜面馆</h3>
+            <p>治愈日常 · 双周更新 · 54 话</p>
+          </div>
+          <span class="heat">▲ 9.0 分</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" class="alt-bg-soft" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">News</span>
+        <h2 id="newsTitle">漫画屋更新资讯与连载动态</h2>
+        <p>这里有漫画屋近期的连载调整、新作上线、专题企划与作者访谈预告。关注剧情走向的读者可以从中了解章节安排，避免追更时踩空。</p>
+      </div>
+      <div class="news-list">
+        <article class="news-item">
+          <div class="news-date"><strong>03</strong><span>12月</span></div>
+          <div>
+            <h3>《长街武馆》进入终章前篇，作者公布分镜手稿</h3>
+            <p>漫画屋独家放出了《长街武馆》第128话的分镜草稿与创作说明，读者可以看到关键对练场景从草稿到成稿的调整过程。编辑团队提示，终章预计在明年春季开启。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><strong>28</strong><span>11月</span></div>
+          <div>
+            <h3>悬疑单元企划上线：都市黑夜题材集中放送</h3>
+            <p>漫画屋在冬季推出都市悬疑专题，收录《第十三层信箱》《零点校对》等六部作品，并附上编辑导读与阅读顺序建议，方便新读者快速进入剧情。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><strong>21</strong><span>11月</span></div>
+          <div>
+            <h3>治愈系新作《山间书店》达成三十话里程碑</h3>
+            <p>《山间书店》在漫画屋连载满三十话，读者平均完读率位居日常题材前列。作者在访谈中表示，后续会继续围绕“等一个人”的主题展开细节描写。</p>
+          </div>
+        </article>
+        <article class="news-item">
+          <div class="news-date"><strong>14</strong><span>11月</span></div>
+          <div>
+            <h3>《灯塔之外》加更安排公布，周六同步更新番外</h3>
+            <p>为回应读者呼声，《灯塔之外》在常规周四更新之外，将于月末周末加更番外短篇，补充科考队出发前的船上生活片段。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="feature" aria-labelledby="featureTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Experience</span>
+        <h2 id="featureTitle">漫画屋的阅读体验设计与功能细节</h2>
+        <p>好的漫画平台不只是把章节放上来。漫画屋从加载速度、版面排版、阅读记忆到书架管理，逐项打磨读者每天都会用到的细节。</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">画</div>
+          <h3>高清画质与连页排版</h3>
+          <p>漫画屋对原稿进行自适应压缩与锐化处理，在保证画质的前提下控制单页体积，翻页时不必长时间等待；连页、单页、横向三种排版模式可随屏幕切换。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">追</div>
+          <h3>书架与更新追踪</h3>
+          <p>收藏的漫画会同步到个人书架，更新时在首页给出提示。阅读进度按章节与页面记忆，换设备后仍能从上次停下的位置继续。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">净</div>
+          <h3>干净阅读界面</h3>
+          <p>阅读过程中不插入破坏沉浸感的弹窗，广告位集中在列表页且可关闭。夜间模式采用对比较柔和的深色配色，降低长时间阅读的视觉负担。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" aria-hidden="true">荐</div>
+          <h3>编辑与读者共选</h3>
+          <p>漫画屋的热门推荐结合编辑评审与读者数据，既照顾大众口味，也给新人作品留出曝光位置，帮助读者发现被埋没的优质连载。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt-bg" aria-labelledby="aboutTitle">
+    <div class="wrap about-grid">
+      <div class="about-text">
+        <span class="sec-tag">About</span>
+        <h2 id="aboutTitle">漫画屋想做的事：让每一部好漫画都被认真读完</h2>
+        <p>漫画屋从社区里的一群读者开始，逐渐发展为拥有稳定连载与原创作者支持体系的漫画阅读平台。我们相信，读者愿不愿意追到最后一话，取决于阅读体验是否被认真对待。</p>
+        <p>因此在漫画屋，我们既关注页面加载的毫秒级差异，也关注一部作品在第几话会被读者放弃。编辑与作者共同打磨章节节奏，平台则把这些作品以更清晰的方式呈现给读者。</p>
+        <ul>
+          <li>面向读者：分级阅读推荐、书架同步、更新提醒与夜间模式。</li>
+          <li>面向作者：稳定的连载节奏支持、作品数据反馈与专题推荐位。</li>
+          <li>面向内容：严格的选品标准，宁可少上架，也不让低质内容占据首页。</li>
+        </ul>
+      </div>
+      <div class="about-visual">
+        <img src="https://picsum.photos/seed/manhuawu-about/800/600" alt="漫画屋编辑部讨论连载选题的工作场景" loading="lazy" width="800" height="600">
+        <div class="about-quote">“好漫画值得被慢慢读完，而不是被算法匆匆划走。”</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">FAQ</span>
+        <h2 id="faqTitle">关于漫画屋阅读的常见问题</h2>
+        <p>以下问题来自漫画屋读者的高频咨询，涵盖阅读方式、连载更新与书架管理等方面。点击问题即可展开查看说明。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">漫画屋可以免费阅读吗？</button>
+          <div class="faq-a"><p>漫画屋的大部分作品都提供免费阅读章节，连载中的热门作品通常会在更新后开放免费阅读时段。部分特别企划与完结专题会有阅读权限说明，具体以作品页标注为准。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何第一时间知道追更的漫画更新了？</button>
+          <div class="faq-a"><p>将作品收藏到书架后，漫画屋会在首页与书架页展示更新提示。你也可以在作品页查看更新时间规律，多数连载会固定在每周的某几天更新。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">换设备之后阅读进度会同步吗？</button>
+          <div class="faq-a"><p>登录同一账号后，书架与阅读进度会自动同步到对应设备，包括当前章节与上次翻到的大致页面位置，方便你接着上一次的阅读继续。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">新人应该从哪些作品开始看？</button>
+          <div class="faq-a"><p>如果偏好快节奏，可以先看《长街武馆》《跑道尽头》这类少年热血作品；想安静一点，可从《深夜面馆》《山间书店》入手；悬疑爱好者建议按人气榜顺序阅读《第十三层信箱》与《零点校对》。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">漫画屋对读者反馈和投稿有什么渠道？</button>
+          <div class="faq-a"><p>作品页下方提供反馈入口，读者可以就画质、加载速度或内容建议留言。作者与画手可通过页脚的投稿邮箱提交连载提案，编辑团队会在十个工作日内回复初步意见。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#top" aria-label="漫画屋首页"><span class="logo-mark" aria-hidden="true">漫</span>漫画屋</a>
+        <p>漫画屋是在线漫画阅读平台，专注国漫、日漫与韩漫的清晰阅读体验，提供书架收藏、更新追踪与编辑推荐，陪你找到值得读完的那一部。</p>
+      </div>
+      <div class="footer-col">
+        <h4>漫画内容</h4>
+        <a href="#hot">热门推荐</a>
+        <a href="#rank">人气榜单</a>
+        <a href="#news">更新资讯</a>
+        <a href="#feature">阅读功能</a>
+      </div>
+      <div class="footer-col">
+        <h4>读者服务</h4>
+        <a href="#faq">常见问题</a>
+        <a href="#hot">分类筛选</a>
+        <a href="#top">返回顶部</a>
+      </div>
+      <div class="footer-col">
+        <h4>关于漫画屋</h4>
+        <a href="#aboutTitle">平台介绍</a>
+        <a href="#news">连载动态</a>
+        <a href="#faq">投稿与反馈</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 漫画屋 Manhuawu · 在线漫画阅读平台</span>
+      <span>内容仅供阅读交流，版权归原作者所有</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"漫画屋",
+  "alternateName":"漫画屋在线漫画阅读平台",
+  "url":"https://www.manhuawu.example/",
+  "description":"漫画屋是中文在线漫画阅读平台，提供国漫、日漫、韩漫等正版漫画的免费阅读、书架收藏与更新追踪服务。",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.manhuawu.example/search?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  },
+  "publisher":{
+    "@type":"Organization",
+    "name":"漫画屋",
+    "url":"https://www.manhuawu.example/"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2000);
+  }
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var nav = document.getElementById('mainNav');
+  burger.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    burger.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  nav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      nav.classList.remove('open');
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 分类标签筛选 */
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var cards = document.querySelectorAll('#mangaGrid .manga-card');
+  var emptyTip = document.getElementById('emptyTip');
+  function applyFilter(filter){
+    var shown = 0;
+    cards.forEach(function(card){
+      var tags = card.getAttribute('data-tags') || '';
+      var match = filter === 'all' || tags.indexOf(filter) !== -1;
+      card.style.display = match ? '' : 'none';
+      if(match) shown++;
+    });
+    emptyTip.style.display = shown === 0 ? 'block' : 'none';
+  }
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      applyFilter(btn.getAttribute('data-filter'));
+    });
+  });
+
+  /* 搜索前端过滤 */
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  function doSearch(){
+    var kw = searchInput.value.trim();
+    var shown = 0;
+    cards.forEach(function(card){
+      var text = card.textContent.toLowerCase();
+      var tags = (card.getAttribute('data-tags') || '').toLowerCase();
+      var match = kw === '' || text.indexOf(kw.toLowerCase()) !== -1 || tags.indexOf(kw.toLowerCase()) !== -1;
+      card.style.display = match ? '' : 'none';
+      if(match) shown++;
+    });
+    emptyTip.style.display = shown === 0 ? 'block' : 'none';
+    if(kw === ''){
+      var active = document.querySelector('.filter-btn.active');
+      applyFilter(active ? active.getAttribute('data-filter') : 'all');
+      showToast('已恢复当前分类列表');
+    }else{
+      showToast(shown > 0 ? '找到 ' + shown + ' 部相关漫画' : '没有匹配的漫画，换个关键词试试');
+    }
+    document.getElementById('hot').scrollIntoView({behavior:'smooth'});
+  }
+  searchBtn.addEventListener('click', doSearch);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); doSearch(); }
+  });
+
+  /* 点赞与收藏状态 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.getAttribute('data-count'), 10) || 0;
+      var active = btn.classList.toggle('liked');
+      var num = active ? base + 1 : base;
+      btn.innerHTML = (active ? '♥' : '♡') + ' 点赞 <b>' + num + '</b>';
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var active = btn.classList.toggle('saved');
+      btn.textContent = active ? '★ 已收藏' : '☆ 收藏';
+      showToast(active ? '已加入漫画屋书架' : '已从书架移除');
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  var faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      faqItems.forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
